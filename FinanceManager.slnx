@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="FinanceManager.WebApi/FinanceManager.WebApi.csproj" Id="337fabdd-2502-4ac1-83bd-919ba1781e8d" />
+    <Project Path="SharedKernel/SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Budgets/">
+    <Project Path="Modules.Budgets.Application/Modules.Budgets.Features.csproj" />
+    <Project Path="Modules.Budgets.Domain/Modules.Budgets.Domain.csproj" />
+    <Project Path="Modules.Budgets.Infrastructure/Modules.Budgets.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identities/">
+    <Project Path="Modules.Identities.Application/Modules.Identities.Application.csproj" Id="fd42dedd-ed35-4691-8d8d-a406f7c7020d" />
+    <Project Path="Modules.Identities.Domain/Modules.Identities.Domain.csproj" Id="ed635499-59b2-44c4-afe4-8a58fb1f69a7" />
+    <Project Path="Modules.Identities.Features/Modules.Identities.Features.csproj" Id="730eea2b-ce6d-4046-9738-c05e9d4d5e56" />
+    <Project Path="Modules.Identities.Infrastructure/Modules.Identities.Infrastructure.csproj" Id="2f51a471-a2b7-4616-b831-3da2303d9e81" />
+  </Folder>
+</Solution>
