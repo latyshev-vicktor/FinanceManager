@@ -23,7 +23,8 @@ namespace Modules.Budgets.Features.Features.CreateCategories
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             app.MapPost("/api/categories", Handle)
-                .RequiredPermissions(permissions: Permissions.CreateCategory);
+                .RequiredPermissions(permissions: Permissions.CreateCategory)
+                .WithTags("Categories");
         }
 
         private async Task<IResult> Handle(
@@ -32,18 +33,12 @@ namespace Modules.Budgets.Features.Features.CreateCategories
              IMediator mediator,
              CancellationToken cancellationToken)
         {
-            if (Guid.TryParse(httpContext.User?.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)?.Value, out var userId))
-            {
-                var result = await mediator.Send(new CrateCategoryCommand(userId, request.Name, request.Icon, request.Color), cancellationToken);
-                if (result.IsError)
-                {
-                    return result.Errors.ToProblem();
-                }
+            var userId = Guid.Parse(httpContext.User?.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)?.Value!);
+            var result = await mediator.Send(new CrateCategoryCommand(userId, request.Name, request.Icon, request.Color), cancellationToken);
 
-                return Results.Ok(result.Value);
-            }
-
-            return Results.Unauthorized();
+            return result.Match(
+                categoryId => Results.Ok(categoryId),
+                error => error.ToProblem());
         }
     }
 

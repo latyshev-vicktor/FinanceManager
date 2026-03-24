@@ -7,8 +7,9 @@ namespace Modules.Budgets.Infrastructure.Database
     public class BudgetDbContext(DbContextOptions<BudgetDbContext> options) : DbContext(options)
     {
         public DbSet<CategoryEntity> Categories { get; set; }
-        public DbSet<BudgetPlanEntity> BudgetPlans { get; set; }
+        public DbSet<BudgetPeriodEntity> BudgetPeriods { get; set; }
         public DbSet<ExpenseEntity> Expenses { get; set; }
+        public DbSet<CategoryBudgetEntity> CategoryBudgets { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

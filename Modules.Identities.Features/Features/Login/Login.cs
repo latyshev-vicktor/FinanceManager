@@ -19,7 +19,8 @@ namespace Modules.Identities.Features.Features.Login
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             app.MapPost("/api/account/login", Handle)
-                .AllowAnonymous();
+                .AllowAnonymous()
+                .WithTags("Accounts");
         }
 
         private async Task<IResult> Handle(

@@ -5,7 +5,7 @@ namespace Modules.Budgets.Domain.ValueObjects
 {
     public class ExpenseDescription : ValueObject
     {
-        public const int MAX_LENGTH = 15;
+        public const int MAX_LENGTH = 40;
         public string Value { get; }
 
         protected ExpenseDescription()

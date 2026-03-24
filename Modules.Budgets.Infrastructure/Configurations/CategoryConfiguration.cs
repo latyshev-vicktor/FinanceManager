@@ -16,12 +16,6 @@ namespace Modules.Budgets.Infrastructure.Configurations
             builder.Property(x => x.Icon).IsRequired(false).HasMaxLength(CategoryEntity.MAX_LENGTH_ICON);
             builder.Property(x => x.Color).IsRequired(false).HasMaxLength(CategoryEntity.MAX_LENGTH_COLOR);
 
-            var budgetPlans = builder.Metadata.FindNavigation(nameof(CategoryEntity.BudgetPlans));
-            budgetPlans!.SetPropertyAccessMode(PropertyAccessMode.Field);
-
-            var expenses = builder.Metadata.FindNavigation(nameof(CategoryEntity.Expenses));
-            expenses!.SetPropertyAccessMode(PropertyAccessMode.Field);
-
             builder.ComplexProperty(x => x.Name, options =>
             {
                 options.Property(x => x.Value)

@@ -21,7 +21,8 @@ namespace Modules.Identities.Features.Features.RegisterUser
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             app.MapPost("/api/account", Handle)
-                .AllowAnonymous();
+                .AllowAnonymous()
+                .WithTags("Accounts");
         }
 
         private async Task<IResult> Handle(

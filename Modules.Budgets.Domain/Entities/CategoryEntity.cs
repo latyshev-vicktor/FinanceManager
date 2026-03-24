@@ -25,12 +25,6 @@ namespace Modules.Budgets.Domain.Entities
         /// </summary>
         public string? Color { get; private set; }
 
-        private readonly List<BudgetPlanEntity> _budgetPlans = [];
-        public IReadOnlyList<BudgetPlanEntity> BudgetPlans => _budgetPlans;
-
-        private readonly List<ExpenseEntity> _expenses = [];
-        public IReadOnlyList<ExpenseEntity> Expenses => _expenses;
-
         #region Конструктор
         protected CategoryEntity()
         {

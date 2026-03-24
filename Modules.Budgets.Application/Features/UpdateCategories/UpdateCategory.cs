@@ -21,7 +21,8 @@ namespace Modules.Budgets.Features.Features.UpdateCategories
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             app.MapPut("/api/categories/{id}", Handle)
-                .RequiredPermissions(permissions: Permissions.CreateCategory); ;
+                .RequiredPermissions(permissions: Permissions.UpdateCategory)
+                .WithTags("Categories");
         }
 
         private async Task<IResult> Handle(
@@ -31,17 +32,13 @@ namespace Modules.Budgets.Features.Features.UpdateCategories
             HttpContext httpContext,
             CancellationToken token)
         {
-            if (Guid.TryParse(httpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)?.Value, out var userId))
-            {
-                var command = new UpdateCategoryCommand(userId, request.Name, request.Id, request.Icon, request.Color);
-                var result = await mediator.Send(command, token);
+            var userId = Guid.Parse(httpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)?.Value!);
+            var command = new UpdateCategoryCommand(userId, request.Name, request.Id, request.Icon, request.Color);
+            var result = await mediator.Send(command, token);
 
-                return result.Match(
-                    categoryId => Results.Ok(categoryId),
-                    error => error.ToProblem());
-            }
-
-            return Results.Unauthorized();
+            return result.Match(
+                categoryId => Results.Ok(categoryId),
+                error => error.ToProblem());
         }
     }
 

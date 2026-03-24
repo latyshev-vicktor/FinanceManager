@@ -18,10 +18,15 @@
             public const string UpdateCategory = "updateCategory";
             public const string DeleteCategory = "deleteCategory";
 
-            public const string CreateBudgetPlan = "createBudgetPlan";
-            public const string ReadBudgetPlan = "readBudgetPlan";
-            public const string UpdateBudgetPlan = "updateBudgetPlan";
-            public const string DeleteBudgetPlan = "deleteBudgetPlan";
+            public const string CreateCategoryBudget = "createCategoryBudget";
+            public const string ReadCategoryBudget = "readCategoryBudget";
+            public const string UpdateCategoryBudget = "updateCategoryBudget";
+            public const string DeleteCategoryBudget = "deleteCategoryBudget";
+
+            public const string CreateBudgetPeriod = "createBudgetPeriod";
+            public const string ReadBudgetPeriod = "readBudgetPeriod";
+            public const string UpdateBudgetPeriod = "updateBudgetPeriod";
+            public const string DeleteBudgetPeriod = "deleteBudgetPeriod";
 
             public const string CreateExpense = "createExpense";
             public const string ReadExpense = "readExpense";

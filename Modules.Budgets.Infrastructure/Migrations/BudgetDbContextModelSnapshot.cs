@@ -19,18 +19,15 @@ namespace Modules.Budgets.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("budgets")
-                .HasAnnotation("ProductVersion", "10.0.3")
+                .HasAnnotation("ProductVersion", "10.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Modules.Budgets.Domain.Entities.BudgetPlanEntity", b =>
+            modelBuilder.Entity("Modules.Budgets.Domain.Entities.BudgetPeriodEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("CategoryId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
@@ -47,18 +44,58 @@ namespace Modules.Budgets.Infrastructure.Migrations
                     b.Property<int>("Month")
                         .HasColumnType("integer");
 
-                    b.Property<decimal>("PlannedAmount")
-                        .HasColumnType("numeric");
+                    b.Property<Guid>("OwnedUserId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Year")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoryId", "Month", "Year")
+                    b.HasIndex("OwnedUserId");
+
+                    b.HasIndex("OwnedUserId", "Month", "Year")
                         .IsUnique();
 
-                    b.ToTable("BudgetPlans", "budgets");
+                    b.ToTable("BudgetPeriods", "budgets");
+                });
+
+            modelBuilder.Entity("Modules.Budgets.Domain.Entities.CategoryBudgetEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BudgetPeriodId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("DateledDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<decimal>("PlannedAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BudgetPeriodId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("BudgetPeriodId", "CategoryId")
+                        .IsUnique();
+
+                    b.ToTable("CategoryBudgets", "budgets");
                 });
 
             modelBuilder.Entity("Modules.Budgets.Domain.Entities.CategoryEntity", b =>
@@ -113,14 +150,14 @@ namespace Modules.Budgets.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CategoryId")
+                    b.Property<Guid>("CategoryBudgetId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTimeOffset>("Date")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
 
                     b.Property<DateTimeOffset?>("DateledDate")
                         .HasColumnType("timestamp with time zone");
@@ -148,45 +185,52 @@ namespace Modules.Budgets.Infrastructure.Migrations
 
                             b1.Property<string>("Value")
                                 .IsRequired()
-                                .HasMaxLength(15)
-                                .HasColumnType("character varying(15)")
+                                .HasMaxLength(40)
+                                .HasColumnType("character varying(40)")
                                 .HasColumnName("Description");
                         });
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoryId", "Date");
+                    b.HasIndex("CategoryBudgetId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("OwnerUserId");
+
+                    b.HasIndex("OwnerUserId", "CreatedAt");
 
                     b.ToTable("Expenses", "budgets");
                 });
 
-            modelBuilder.Entity("Modules.Budgets.Domain.Entities.BudgetPlanEntity", b =>
+            modelBuilder.Entity("Modules.Budgets.Domain.Entities.CategoryBudgetEntity", b =>
                 {
+                    b.HasOne("Modules.Budgets.Domain.Entities.BudgetPeriodEntity", "BudgetPeriod")
+                        .WithMany()
+                        .HasForeignKey("BudgetPeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Modules.Budgets.Domain.Entities.CategoryEntity", "Category")
-                        .WithMany("BudgetPlans")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("BudgetPeriod");
 
                     b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Modules.Budgets.Domain.Entities.ExpenseEntity", b =>
                 {
-                    b.HasOne("Modules.Budgets.Domain.Entities.CategoryEntity", "Category")
-                        .WithMany("Expenses")
-                        .HasForeignKey("CategoryId")
+                    b.HasOne("Modules.Budgets.Domain.Entities.CategoryBudgetEntity", "CategoryBudget")
+                        .WithMany()
+                        .HasForeignKey("CategoryBudgetId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("Modules.Budgets.Domain.Entities.CategoryEntity", b =>
-                {
-                    b.Navigation("BudgetPlans");
-
-                    b.Navigation("Expenses");
+                    b.Navigation("CategoryBudget");
                 });
 #pragma warning restore 612, 618
         }

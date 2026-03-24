@@ -27,15 +27,20 @@ namespace Modules.Identities.Domain.Models
             IsDefault = true,
             Permissions = 
             [
-                Permission.CreateBudgetPlan,
-                Permission.UpdateBudgetPlan,
-                Permission.DeleteBudgetPlan,
-                Permission.ReadBudgetPlan,
+                Permission.CreateBudgetPeriod,
+                Permission.UpdateBudgetPeriod,
+                Permission.DeleteBudgetPeriod,
+                Permission.ReadBudgetPeriod,
 
                 Permission.CreateCategory,
                 Permission.UpdateCategory,
                 Permission.DeleteCategory,
                 Permission.ReadCategory,
+
+                Permission.CreateCategoryBudget,
+                Permission.UpdateCategoryBudget,
+                Permission.DeleteCategoryBudget,
+                Permission.ReadCategoryBudget,
 
                 Permission.CreateExpense,
                 Permission.UpdateExpense,

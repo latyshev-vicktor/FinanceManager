@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using static SharedKernel.Constants;
+﻿using static SharedKernel.Constants;
 
 namespace Modules.Identities.Domain.Models
 {
@@ -53,32 +50,60 @@ namespace Modules.Identities.Domain.Models
             Description = "Удалить категорию"
         };
 
-        public static Permission CreateBudgetPlan { get; set; } = new Permission
+        public static Permission CreateBudgetPeriod { get; set; } = new Permission
         {
             Id = Guid.Parse("6a1d5b0f-4f4b-45f8-b7d1-12a8a4f3c2b4"),
-            Name = Permissions.CreateBudgetPlan,
-            Description = "Создать бюджетный план"
+            Name = Permissions.CreateBudgetPeriod,
+            Description = "Создать бюджетный период"
         };
 
-        public static Permission ReadBudgetPlan { get; set; } = new Permission
+        public static Permission ReadBudgetPeriod { get; set; } = new Permission
         {
             Id = Guid.Parse("3f0e6c9d-3c11-4b7a-b6c6-5b4e0c6e3f77"),
-            Name = Permissions.ReadBudgetPlan,
-            Description = "Просмотреть бюджетный план"
+            Name = Permissions.ReadBudgetPeriod,
+            Description = "Просмотреть бюджетный период"
         };
 
-        public static Permission UpdateBudgetPlan { get; set; } = new Permission
+        public static Permission UpdateBudgetPeriod { get; set; } = new Permission
         {
             Id = Guid.Parse("8c1a7fbe-b0f6-4f8e-9c47-3f3a2a6f4e0c"),
-            Name = Permissions.UpdateBudgetPlan,
-            Description = "Обновить бюджетный план"
+            Name = Permissions.UpdateBudgetPeriod,
+            Description = "Обновить бюджетный период"
         };
 
-        public static Permission DeleteBudgetPlan { get; set; } = new Permission
+        public static Permission DeleteBudgetPeriod { get; set; } = new Permission
         {
             Id = Guid.Parse("c24a89b7-6e77-4c8f-9f9c-1b7d3c1d5e21"),
-            Name = Permissions.DeleteBudgetPlan,
-            Description = "Удалить бюджетный план"
+            Name = Permissions.DeleteBudgetPeriod,
+            Description = "Удалить бюджетный период"
+        };
+
+        public static Permission CreateCategoryBudget { get; set; } = new Permission
+        {
+            Id = Guid.Parse("79b378d9-2354-4b70-b7ec-64fe4682b75c"),
+            Name = Permissions.CreateCategoryBudget,
+            Description = "Создать категорию бюджета"
+        };
+
+        public static Permission ReadCategoryBudget { get; set; } = new Permission
+        {
+            Id = Guid.Parse("8202d9b1-31cd-474d-ab53-39dfc991374e"),
+            Name = Permissions.ReadCategoryBudget,
+            Description = "Просмотреть категорию бюджета"
+        };
+
+        public static Permission UpdateCategoryBudget { get; set; } = new Permission
+        {
+            Id = Guid.Parse("20eca416-13a6-42ac-bee7-ecbd8d13400d"),
+            Name = Permissions.UpdateCategoryBudget,
+            Description = "Обновить категорию бюджета"
+        };
+
+        public static Permission DeleteCategoryBudget { get; set; } = new Permission
+        {
+            Id = Guid.Parse("c6e66fec-d447-432a-a684-8a8ef7a308cb"),
+            Name = Permissions.DeleteCategoryBudget,
+            Description = "Удалить категорию бюджета"
         };
 
         public static Permission CreateExpense { get; set; } = new Permission
@@ -113,14 +138,22 @@ namespace Modules.Identities.Domain.Models
         [
             BlockUsers, 
             UnBlockUsers,
+
             CreateCategory,
             UpdateCategory,
             DeleteCategory,
             ReadCategory,
-            CreateBudgetPlan,
-            UpdateBudgetPlan,
-            DeleteBudgetPlan,
-            ReadBudgetPlan,
+
+            CreateBudgetPeriod,
+            UpdateBudgetPeriod,
+            DeleteBudgetPeriod,
+            ReadBudgetPeriod,
+
+            CreateCategoryBudget,
+            UpdateCategoryBudget,
+            DeleteCategoryBudget,
+            ReadCategoryBudget,
+
             CreateExpense,
             ReadExpense,
             UpdateExpense,

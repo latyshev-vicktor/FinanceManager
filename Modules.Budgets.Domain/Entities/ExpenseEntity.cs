@@ -12,8 +12,8 @@ namespace Modules.Budgets.Domain.Entities
         /// <summary>
         /// Id категории
         /// </summary>
-        public Guid CategoryId { get; private set; }
-        public CategoryEntity? Category { get; private set; }
+        public Guid CategoryBudgetId { get; private set; }
+        public CategoryBudgetEntity? CategoryBudget { get; private set; }
 
         /// <summary>
         /// UserId из модуля Identity
@@ -33,31 +33,35 @@ namespace Modules.Budgets.Domain.Entities
         /// <summary>
         /// Дата покупки
         /// </summary>
-        public DateTimeOffset Date { get; private set; }
+        public DateOnly Date { get; private set; }
 
+        #region Конструкторы
         protected ExpenseEntity()
         {
             
         }
         protected ExpenseEntity(
-            Guid categoryId,
+            Guid categoryBudgetId,
             Guid ownerUserId,
             ExpenseDescription description,
             ExpenseAmount amount)
         {
-            CategoryId = categoryId;
+            CategoryBudgetId = categoryBudgetId;
             OwnerUserId = ownerUserId;
             Description = description;
             Amount = amount;
+            Date = DateOnly.FromDateTime(CreatedAt.Date);
         }
+        #endregion
 
+        #region DDD-методы
         public static ErrorOr<ExpenseEntity> Create(
-            Guid categoryId,
+            Guid categoryBudgetId,
             Guid ownerUserId,
             string description,
             decimal amount)
         {
-            if(categoryId == Guid.Empty)
+            if(categoryBudgetId == Guid.Empty)
             {
                 return Error.Validation(code: "Expense.CategoryId", "Не указана категория"); 
             }
@@ -81,7 +85,34 @@ namespace Modules.Budgets.Domain.Entities
                 return amountResult.FirstError;
             }
 
-            return new ExpenseEntity(categoryId, ownerUserId, descriptionResult.Value, amountResult.Value);
+            return new ExpenseEntity(categoryBudgetId, ownerUserId, descriptionResult.Value, amountResult.Value);
         }
+
+        public ErrorOr<Success> SetAmount(decimal amount)
+        {
+            var amountResult = ExpenseAmount.Create(amount);
+            if (amountResult.IsError)
+            {
+                return amountResult.FirstError;
+            }
+
+            Amount = amountResult.Value;
+
+            return Result.Success;
+        }
+
+        public ErrorOr<Success> SetDescription(string description)
+        {
+            var descriptionResult = ExpenseDescription.Create(description);
+            if (descriptionResult.IsError)
+            {
+                return descriptionResult.FirstError;
+            }
+
+            Description = descriptionResult.Value;
+
+            return Result.Success;
+        }
+        #endregion
     }
 }

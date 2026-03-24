@@ -12,7 +12,7 @@ namespace SharedKernel.Models
         public void Delete()
         {
             IsDeleted = true;
-            DateledDate = DateTime.UtcNow;
+            DateledDate = DateTimeOffset.UtcNow;
         }
 
         private readonly List<INotification> _domainEvents = [];

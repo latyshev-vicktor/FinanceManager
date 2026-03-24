@@ -13,14 +13,17 @@ namespace Modules.Budgets.Infrastructure.Configurations
             builder.ToTable("Expenses");
             builder.Property(x => x.OwnerUserId).IsRequired();
 
-            ConfigureValueObjects(builder);
-
-            builder.HasOne(x => x.Category)
-                .WithMany(x => x.Expenses)
-                .HasForeignKey(x => x.CategoryId)
+            builder.HasOne(x => x.CategoryBudget)
+                .WithMany()
+                .HasForeignKey(x => x.CategoryBudgetId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasIndex(x => new { x.CategoryId, x.Date });
+            ConfigureValueObjects(builder);
+
+            builder.HasIndex(x => x.CategoryBudgetId);
+            builder.HasIndex(x => x.OwnerUserId);
+            builder.HasIndex(x => x.CreatedAt);
+            builder.HasIndex(x => new { x.OwnerUserId, x.CreatedAt });
         }
 
         private static void ConfigureValueObjects(EntityTypeBuilder<ExpenseEntity> builder)
